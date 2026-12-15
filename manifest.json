@@ -1,9 +1,9 @@
 {
- "name": "सीबैक आशा संगिनी (2020)",
- "short_name": "सीबैक संगिनी",
+ "name": "CBAC ASHA Sangini (2020)",
+ "short_name": "CBAC Sangini",
  "start_url": "./",
  "scope": "./",
- "display": "fullscreen",
+ "display": "standalone",
  "orientation": "landscape",
  "background_color": "#ffffff",
  "theme_color": "#B22222",
