@@ -1166,7 +1166,7 @@ function s1(){
  el.querySelector('#sgn').onclick=function(){ro();s2();};
 }
 function s2(){
- var gs=GEO[d.state],dl=gs&&Object.keys(gs).length?Object.keys(gs):null,gd=gs&&gs[d.district],bl=gd&&gd[1].length?gd[1].map(function(x){return x[1];}).concat([DK]):null,aamq=d.role==='asha'||d.role==='cho';
+ var gs=GEO[d.state],dl=gs&&Object.keys(gs).length?Object.keys(gs):null,gd=gs&&gs[d.district],bl=gd&&gd[1].length?gd[1].map(function(x){return x[1];}):null,aamq=d.role==='asha'||d.role==='cho';
  el.innerHTML='<div class="stage">'+top(2)+'<div class="wrap"><div class="q">'+t('q2')+'</div>'+
  '<div class="fs"><div class="f"><label>'+t('st')+'</label><select id="sgs" class="'+(d.state?'ok':'')+'">'+opt(ST,d.state)+'</select></div>'+
  '<div class="f"><label>'+t('di')+'</label>'+(dl?'<select id="sgd" class="'+(d.district?'ok':'')+'">'+opt(dl,d.district)+'</select>':'<input type="text" id="sgd" placeholder="'+t('dph')+'" value="'+esc(d.district)+'">')+'</div>'+
@@ -1175,7 +1175,7 @@ function s2(){
  '<label class="cons"><input type="checkbox" id="sgc"'+(d.ok?' checked':'')+'><span>'+t('cons')+'</span></label>'+
  '<div class="row"><button class="back" id="sgback">'+t('back')+'</button><button class="btn" id="sgn" disabled>'+t('open')+'</button></div></div></div>';
  function rd(){['s','d','b','a'].forEach(function(k){var x=el.querySelector('#sg'+k);if(x)d[{s:'state',d:'district',b:'block',a:'aam'}[k]]=x.value.trim();});d.ok=el.querySelector('#sgc').checked;el.querySelectorAll('select,input[type=text]').forEach(function(x){x.classList.toggle('ok',!!x.value.trim());});
-  el.querySelector('#sgn').disabled=!(d.state&&d.district&&d.ok);}
+  el.querySelector('#sgn').disabled=!(d.state&&d.district&&d.block&&(!(d.role==='asha'||d.role==='cho')||d.aam)&&d.ok);}
  langs(function(){rd();s2();});
  el.querySelector('#sgs').onchange=function(){rd();d.district='';d.block='';s2();};
  var sd=el.querySelector('#sgd');if(sd.tagName==='SELECT')sd.onchange=function(){rd();d.block='';s2();};
